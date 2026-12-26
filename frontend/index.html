@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartAgri AI — Plant Disease Detection & Climate-Smart Crop Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SmartAgri AI</div>
+          <div class="brand-sub">Pathology &amp; Climate Lab</div>
+        </div>
+      </div>
+
+      <div class="nav-label">Workspace</div>
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="diagnose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          Diagnose Studio
+        </button>
+        <button class="nav-btn" data-view="advisor">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+          Crop &amp; Seed Advisor
+        </button>
+        <button class="nav-btn" data-view="library">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          Disease Encyclopedia
+        </button>
+        <button class="nav-btn" data-view="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M12 7v5l4 2"/>
+          </svg>
+          Scan History
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card" id="modelStatusCard">
+          <div class="status-row">
+            <span class="dot" id="modelDot"></span>
+            <span id="modelStatusLabel">Checking AI Engine…</span>
+          </div>
+          <div class="status-meta" id="modelStatusMeta">MobileNetV2 · ONNX Runtime</div>
+        </div>
+        <div style="font-size: 10.5px; color: rgba(237,244,239,0.5); padding: 0 4px; line-height: 1.4;">
+          Diagnostic aid only. Always verify severe outbreaks with your local agricultural extension lab.
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18"/>
+            </svg>
+          </button>
+          <div class="topbar-title-group">
+            <h1 id="pageTitle">Diagnose Studio</h1>
+            <p id="pageSubtitle">Upload a leaf photo for real-time bacterial, fungal &amp; viral disease detection with visual explainability.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="weather-chip" id="topWeatherChip" title="Click to set your location weather">
+            <span>🌤</span>
+            <span id="topWeatherText">Set location weather</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ================= VIEW 1: DIAGNOSE STUDIO ================= -->
+        <section class="view active" id="view-diagnose">
+          <div class="diagnose-layout">
+            <!-- Left upload column -->
+            <div class="upload-stack">
+              <div class="card card-pad">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title">Leaf Specimen Input</h2>
+                    <p class="card-subtitle">Clear close-up photo in natural daylight</p>
+                  </div>
+                </div>
+
+                <input type="file" id="fileInput" accept="image/*" class="hidden" />
+
+                <div class="dropzone" id="dropzone">
+                  <div class="dropzone-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                  </div>
+                  <h3>Drop leaf image here</h3>
+                  <p>Supports JPG, PNG, WebP · up to 15 MB</p>
+                  <div class="dropzone-actions">
+                    <button type="button" class="btn btn-primary btn-sm" id="browseBtn">Choose Image</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="cameraBtn">Use Camera</button>
+                  </div>
+                </div>
+
+                <div class="preview-box hidden" id="previewBox">
+                  <img id="previewImg" alt="Selected leaf specimen" />
+                  <button type="button" class="preview-clear" id="clearImgBtn">Change</button>
+                </div>
+
+                <div class="toggle-row">
+                  <label>
+                    <input type="checkbox" id="heatmapToggle" checked />
+                    Compute Explainable AI heatmap
+                  </label>
+                  <span class="mono" style="font-size:11px; color:var(--text-subtle);">Occlusion 6×6</span>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="analyzeBtn" style="width:100%; margin-top:12px;" disabled>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                  </svg>
+                  Analyze Leaf Disease
+                </button>
+              </div>
+
+              <!-- Real Sample Gallery -->
+              <div class="card card-pad" id="samplesCard">
+                <div class="card-header" style="margin-bottom:10px;">
+                  <div>
+                    <h2 class="card-title">Quick Test Samples</h2>
+                    <p class="card-subtitle">Click a real plant pathology image to run AI inference</p>
+                  </div>
+                </div>
+                <div class="sample-grid" id="sampleGrid">
+                  <div style="grid-column:1/-1; font-size:12.5px; color:var(--text-subtle);">Loading sample gallery…</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right analysis column -->
+            <div id="resultColumn">
+              <div class="card empty-result" id="emptyResult">
+                <div class="empty-illustration">
+                  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                  </svg>
+                </div>
+                <h2>Ready for Plant Diagnosis</h2>
+                <p>Upload a leaf photo or pick a real sample specimen on the left. Our local MobileNetV2 neural network detects <strong>38 classes</strong> across bacterial, fungal, oomycete, viral, and healthy crops.</p>
+                <div class="feature-pills">
+                  <span class="feature-pill">38 PlantVillage Classes</span>
+                  <span class="feature-pill">Bacterial &amp; Fungal Pathology</span>
+                  <span class="feature-pill">Explainable Saliency Heatmap</span>
+                  <span class="feature-pill">Organic &amp; Chemical Treatments</span>
+                  <span class="feature-pill">Live Weather Risk Check</span>
+                </div>
+              </div>
+
+              <div class="card loading-box hidden" id="loadingResult">
+                <div class="spinner"></div>
+                <h3 style="margin:0 0 4px; font-family:var(--font-display); color:var(--forest);">Analyzing Leaf Specimen…</h3>
+                <p style="margin:0; font-size:13px; color:var(--text-muted);">Running ONNX neural network inference &amp; computing lesion attention map</p>
+              </div>
+
+              <div class="result-stack hidden" id="activeResult"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= VIEW 2: CROP & SEED ADVISOR ================= -->
+        <section class="view" id="view-advisor">
+          <div class="advisor-controls">
+            <!-- Weather & Location Panel -->
+            <div class="card card-pad">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Live Location Weather</h2>
+                  <p class="card-subtitle">Powered by Open-Meteo (real-time 7-day forecast, no key needed)</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" id="geoLocateBtn" title="Use browser location">Locate Me</button>
+              </div>
+
+              <div class="search-wrap">
+                <div class="search-input-row">
+                  <input type="text" class="input" id="cityInput" placeholder="Search city, town, or farm region (e.g., Pune, Nashik, Fresno)…" autocomplete="off" />
+                  <button class="btn btn-primary btn-sm" id="citySearchBtn">Search</button>
+                </div>
+                <div class="search-results hidden" id="cityResults"></div>
+              </div>
+
+              <div id="weatherDisplay" class="hidden">
+                <div class="weather-now">
+                  <div>
+                    <div style="font-size:12px; opacity:0.82; margin-bottom:3px;" id="wxLocName">—</div>
+                    <div class="weather-temp" id="wxTemp">—°C</div>
+                    <div style="font-size:12.5px; opacity:0.9; margin-top:4px;" id="wxCondition">—</div>
+                  </div>
+                  <div class="weather-stats">
+                    <div><span>Humidity</span><strong id="wxHum">—%</strong></div>
+                    <div><span>7d Rain</span><strong id="wxRain">— mm</strong></div>
+                    <div><span>Wind</span><strong id="wxWind">— km/h</strong></div>
+                    <div><span>Avg Temp</span><strong id="wxAvgT">—°C</strong></div>
+                    <div><span>Avg RH</span><strong id="wxAvgH">—%</strong></div>
+                    <div><span>Est/Mo</span><strong id="wxMoRain">— mm</strong></div>
+                  </div>
+                </div>
+                <div class="forecast-strip" id="forecastStrip"></div>
+              </div>
+
+              <div id="weatherPlaceholder" style="margin-top:14px; padding:16px; border-radius:12px; background:var(--surface-subtle); border:1px dashed var(--border-strong); font-size:13px; color:var(--text-muted);">
+                Search any location above to pull live temperature, humidity, and 7-day precipitation directly into the crop recommender — or adjust climate sliders manually.
+              </div>
+            </div>
+
+            <!-- Agronomic Sliders Panel -->
+            <div class="card card-pad">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Climate &amp; Soil Parameters</h2>
+                  <p class="card-subtitle" id="climateSummaryLine">Tune sliders to plan current or future planting seasons</p>
+                </div>
+                <button class="btn btn-primary btn-sm" id="runAdvisorBtn">Update Plan</button>
+              </div>
+
+              <div class="sliders-grid">
+                <div class="field-group">
+                  <div class="field-label">Temperature <span class="val" id="lblTemp">24°C</span></div>
+                  <input type="range" class="range" id="slTemp" min="2" max="44" step="0.5" value="24" />
+                </div>
+                <div class="field-group">
+                  <div class="field-label">Relative Humidity <span class="val" id="lblHum">65%</span></div>
+                  <input type="range" class="range" id="slHum" min="10" max="100" step="1" value="65" />
+                </div>
+                <div class="field-group">
+                  <div class="field-label">Monthly Rainfall <span class="val" id="lblRain">75 mm</span></div>
+                  <input type="range" class="range" id="slRain" min="0" max="350" step="5" value="75" />
+                </div>
+                <div class="field-group">
+                  <div class="field-label">Soil pH <span class="val" id="lblPh">6.5</span></div>
+                  <input type="range" class="range" id="slPh" min="4.5" max="8.6" step="0.1" value="6.5" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="selSoil">Soil Type</label>
+                  <select class="select" id="selSoil">
+                    <option>Loamy</option>
+                    <option>Sandy Loam</option>
+                    <option>Clay Loam</option>
+                    <option>Silt Loam</option>
+                    <option>Black Soil</option>
+                    <option>Red Soil</option>
+                    <option>Clay</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="selSeason">Season Window</label>
+                  <select class="select" id="selSeason">
+                    <option>All-Year</option>
+                    <option>Kharif</option>
+                    <option>Rabi</option>
+                    <option>Zaid</option>
+                    <option>Cool Season</option>
+                    <option>Wet Season</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group" style="margin-top:12px;">
+                <label class="field-label" for="selIrrigation">Irrigation Availability</label>
+                <div class="seg-group" id="irrigationGroup">
+                  <button type="button" class="seg-btn" data-val="Low">Low / Rainfed</button>
+                  <button type="button" class="seg-btn" data-val="Low-Medium">Light</button>
+                  <button type="button" class="seg-btn active" data-val="Medium">Medium / Drip</button>
+                  <button type="button" class="seg-btn" data-val="High">High / Canal</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Weather Outbreak Risk Alerts -->
+          <div id="riskAlertsSection" class="hidden">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:9px;">
+              <h3 class="card-title" style="font-size:14.5px;">Active Bacterial &amp; Fungal Outbreak Alerts for This Climate</h3>
+              <span style="font-size:12px; color:var(--text-subtle);">Click an alert to inspect monograph</span>
+            </div>
+            <div class="risk-strip" id="riskStrip"></div>
+          </div>
+
+          <!-- Ranked Crop Results -->
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+            <h3 class="card-title" style="font-size:16px;">Top Recommended Crops &amp; Certified Seed Varieties</h3>
+            <span class="badge badge-neutral" id="cropCountBadge">—</span>
+          </div>
+          <div class="crops-grid" id="cropsGrid"></div>
+        </section>
+
+        <!-- ================= VIEW 3: DISEASE ENCYCLOPEDIA ================= -->
+        <section class="view" id="view-library">
+          <div class="card card-pad" style="margin-bottom:18px;">
+            <div class="filter-bar" style="margin-bottom:12px;">
+              <input type="text" class="input" id="libSearch" placeholder="Search disease, crop, or pathogen (e.g., Xanthomonas, blight, rust, mildew)…" style="flex:1; min-width:240px;" />
+              <select class="select" id="libCropFilter" style="width:200px;">
+                <option value="all">All Crops</option>
+              </select>
+            </div>
+            <div class="filter-pills" id="libTypePills">
+              <button class="pill-btn active" data-type="all">All (38)</button>
+              <button class="pill-btn" data-type="Bacterial">Bacterial</button>
+              <button class="pill-btn" data-type="Fungal">Fungal</button>
+              <button class="pill-btn" data-type="Oomycete">Oomycete</button>
+              <button class="pill-btn" data-type="Viral">Viral</button>
+              <button class="pill-btn" data-type="Pest/Mite">Pest / Mite</button>
+              <button class="pill-btn" data-type="Healthy">Healthy</button>
+            </div>
+          </div>
+          <div class="disease-grid" id="diseaseGrid"></div>
+        </section>
+
+        <!-- ================= VIEW 4: SCAN HISTORY ================= -->
+        <section class="view" id="view-history">
+          <div class="kpi-grid" id="historyKpis"></div>
+          <div class="history-layout">
+            <div class="card">
+              <div class="card-pad" style="padding-bottom:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+                <h2 class="card-title">Recent Diagnoses</h2>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <input type="text" class="input" id="histSearch" placeholder="Filter crop/disease…" style="width:190px; padding:7px 11px;" />
+                  <select class="select" id="histType" style="width:140px; padding:7px 11px;">
+                    <option value="all">All Types</option>
+                    <option value="Bacterial">Bacterial</option>
+                    <option value="Fungal">Fungal</option>
+                    <option value="Oomycete">Oomycete</option>
+                    <option value="Viral">Viral</option>
+                    <option value="Pest/Mite">Pest/Mite</option>
+                    <option value="Healthy">Healthy</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Specimen</th>
+                      <th>Crop &amp; Disease</th>
+                      <th>Pathogen</th>
+                      <th>Confidence</th>
+                      <th>Date</th>
+                      <th style="text-align:right;">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="historyTbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card card-pad">
+              <h2 class="card-title" style="margin-bottom:14px;">Pathogen Distribution</h2>
+              <div class="donut-wrap" id="donutWrap">
+                <div style="font-size:13px; color:var(--text-subtle);">No scan data yet.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Monograph Detail Modal -->
+  <div class="modal-backdrop hidden" id="detailModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div id="modalBadges" style="display:flex; gap:6px; margin-bottom:6px;"></div>
+          <h2 id="modalTitle" style="margin:0; font-family:var(--font-display); font-size:23px; color:var(--forest);">—</h2>
+          <div id="modalSci" style="font-size:13px; font-style:italic; color:var(--text-muted);">—</div>
+        </div>
+        <button class="btn btn-ghost" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Webcam Modal -->
+  <div class="modal-backdrop hidden" id="cameraModal">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-head">
+        <div>
+          <h2 style="margin:0; font-family:var(--font-display); font-size:20px; color:var(--forest);">Capture Leaf Photo</h2>
+          <div style="font-size:12.5px; color:var(--text-muted);">Center a single leaf clearly in good lighting</div>
+        </div>
+        <button class="btn btn-ghost" id="closeCameraBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <video class="webcam-video" id="webcamVideo" autoplay playsinline></video>
+        <canvas id="webcamCanvas" class="hidden"></canvas>
+        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+          <button class="btn btn-secondary" id="cancelCameraBtn">Cancel</button>
+          <button class="btn btn-primary" id="snapPhotoBtn">Capture &amp; Use Photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toasts"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

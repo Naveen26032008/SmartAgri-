@@ -1,0 +1,50 @@
+[
+  {
+    "file": "tomato_bacterial_spot.jpg",
+    "title": "Tomato Bacterial Spot",
+    "ground_truth": "Tomato___Bacterial_spot",
+    "source": "GVJahnavi/PlantVillage_dataset"
+  },
+  {
+    "file": "pepper_bacterial_spot.jpg",
+    "title": "Pepper Bacterial Spot",
+    "ground_truth": "Pepper,_bell___Bacterial_spot",
+    "source": "GVJahnavi/PlantVillage_dataset"
+  },
+  {
+    "file": "tomato_early_blight.jpg",
+    "title": "Tomato Early Blight",
+    "ground_truth": "Tomato___Early_blight",
+    "source": "GVJahnavi/PlantVillage_dataset"
+  },
+  {
+    "file": "tomato_late_blight.jpg",
+    "title": "Tomato Late Blight",
+    "ground_truth": "Tomato___Late_blight",
+    "source": "GVJahnavi/PlantVillage_dataset"
+  },
+  {
+    "file": "potato_late_blight.jpg",
+    "title": "Potato Late Blight",
+    "ground_truth": "Potato___Late_blight",
+    "source": "GVJahnavi/PlantVillage_dataset"
+  },
+  {
+    "file": "squash_powdery_mildew.jpg",
+    "title": "Squash Powdery Mildew",
+    "ground_truth": "Squash___Powdery_mildew",
+    "source": "GVJahnavi/PlantVillage_dataset"
+  },
+  {
+    "file": "corn_common_rust.jpg",
+    "title": "Corn Common Rust",
+    "ground_truth": "Corn_(maize)___Common_rust_",
+    "source": "GVJahnavi/PlantVillage_dataset"
+  },
+  {
+    "file": "tomato_healthy.jpg",
+    "title": "Healthy Tomato Leaf",
+    "ground_truth": "Tomato___healthy",
+    "source": "GVJahnavi/PlantVillage_dataset"
+  }
+]
